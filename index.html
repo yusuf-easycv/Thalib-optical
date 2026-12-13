@@ -700,10 +700,4 @@
     (function () {
       const todayStr = new Date().toISOString().split('T')[0];
       document.getElementById('pDate').value = todayStr;
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
+
