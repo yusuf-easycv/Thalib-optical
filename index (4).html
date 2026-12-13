@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thalib Optical Center — Clinic & Management System</title>
+  <style>
+    :root {
+      --espresso: #2c1a12;
+      --coffee: #6f4e37;
+      --coffee-dark: #4e3524;
+      --latte: #f7f3ee;
+      --cream: #efe6dc;
+      --gold: #d4af37;
+      --gold-light: #fef3c7;
+      --accent: #15803d;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --text: #291d18;
+      --muted: #6b584c;
+      --border: #dfd3c3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--latte);
+      background-image: radial-gradient(#e5d8c8 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* --- MOVING AD BANNER (TOP & BOTTOM) --- */
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--espresso), var(--coffee), var(--espresso));
+      color: #fffaf3;
+      padding: 9px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 20s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .marquee-badge {
+      background: var(--gold);
+      color: var(--espresso);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+
+    /* --- DECORATED HEADER --- */
+    .top-header {
+      background: linear-gradient(135deg, #24140e 0%, #3d2419 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(44, 26, 18, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3d2419, #1c0f0a);
+      border: 2.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      color: #f6d365;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: #e6d5c3;
+      margin-top: 3px;
+    }
+
+    .gold-pill {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold);
+      color: #f6d365;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* --- PURE CSS RADIO TABS --- */
+    .tab-radio {
+      display: none;
+    }
+
+    .nav-bar {
+      background: #fffcf8;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-label {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--espresso);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-label:hover {
+      border-color: var(--coffee);
+    }
+
+    #tab1:checked ~ .nav-bar label[for="tab1"],
+    #tab2:checked ~ .nav-bar label[for="tab2"],
+    #tab3:checked ~ .nav-bar label[for="tab3"] {
+      background: linear-gradient(135deg, var(--coffee), var(--espresso));
+      color: #fffaf3;
+      border-color: var(--gold);
+      box-shadow: 0 4px 10px rgba(44, 26, 18, 0.25);
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    #tab1:checked ~ main #page1,
+    #tab2:checked ~ main #page2,
+    #tab3:checked ~ main #page3 {
+      display: block;
+    }
+
+    /* --- CARDS & DECORATION --- */
+    main {
+      flex: 1;
+      max-width: 1050px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(44, 26, 18, 0.07);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--coffee);
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--cream);
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-header h2 {
+      font-size: 1.15rem;
+      color: var(--espresso);
+    }
+
+    /* --- FORMS --- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.94rem;
+      background: #fcfaf7;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--coffee);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(111, 78, 55, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coffee), var(--coffee-dark));
+      color: #fffaf3;
+      border: 1px solid var(--gold);
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 10px rgba(44, 26, 18, 0.2);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #166534, #14532d);
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: var(--danger);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* --- TABLES & BADGES --- */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    th {
+      background: #f5ede3;
+      color: var(--espresso);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .badge-coffee { background: #efe6dc; color: var(--espresso); border: 1px solid var(--border); }
+    .badge-gold { background: var(--gold-light); color: #92400e; border: 1px solid #f59e0b; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+
+    /* --- STATS (PAGE 2) --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--coffee);
+      box-shadow: 0 3px 10px rgba(44, 26, 18, 0.05);
+    }
+
+    .stat-box.green { border-left-color: var(--accent); }
+    .stat-box.amber { border-left-color: var(--gold); }
+    .stat-box.espresso { border-left-color: var(--espresso); }
+
+    .stat-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box h3 {
+      font-size: 1.45rem;
+      margin-top: 4px;
+      color: var(--espresso);
+    }
+
+    /* --- OWNER PROFILE (PAGE 3) --- */
+    .owner-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .owner-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .owner-preview {
+      text-align: center;
+      background: linear-gradient(180deg, #fcf8f3, #f3e8dc);
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .owner-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--espresso);
+      color: var(--gold);
+      font-size: 2.4rem;
+      font-weight: 700;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(44, 26, 18, 0.2);
+    }
+
+    .owner-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .owner-preview h3 {
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .owner-phone {
+      color: var(--coffee);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .owner-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP MOVING AD BANNER -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-badge">Optical Center</span>
+      Thalib Mohamed Thalib &nbsp;&bull;&nbsp; Call / WhatsApp: +252 616 675 255 &nbsp;|&nbsp; +252 621 084 909 &nbsp;&bull;&nbsp; Professional Eye Examination, Near & Distance Prescription Glasses!
+    </div>
+  </div>
+
+  <!-- DECORATED HEADER -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-emblem">TH</div>
+        <div class="brand-text">
+          <h1>THALIB OPTICAL CENTER</h1>
+          <p>Making Eyeglasses &bull; Tel: 252616675255 / 252621084909</p>
+        </div>
+      </div>
+      <div class="header-decor">
+        <span class="gold-pill">👓 Precision Eye Care</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PURE CSS PAGE SWITCHER TABS -->
+  <input type="radio" name="pageTabs" id="tab1" class="tab-radio" checked />
+  <input type="radio" name="pageTabs" id="tab2" class="tab-radio" />
+  <input type="radio" name="pageTabs" id="tab3" class="tab-radio" />
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <label for="tab1" class="nav-label">1. Patient Registration</label>
+      <label for="tab2" class="nav-label">2. Daily Fees & Inventory</label>
+      <label for="tab3" class="nav-label">3. Owner Profile</label>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== PAGE 1 ==================== -->
+    <section id="page1" class="page-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>👓 Patient Optical Glasses Registration</h2>
+          <span class="badge badge-coffee">Eye Clinic Intake</span>
+        </div>
+
+        <form id="patientForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pName">Patient Full Name *</label>
+              <input type="text" id="pName" placeholder="e.g. Ahmed Hassan Ali" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pPhone">Phone Number *</label>
+              <input type="tel" id="pPhone" placeholder="e.g. 25261xxxxxxx" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pDate">Appointment / Arrival Date *</label>
+              <input type="date" id="pDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pVisionType">Vision Type (Near or Distance) *</label>
+              <select id="pVisionType" required>
+                <option value="Near">Near (Reading / Close-up)</option>
+                <option value="Distance">Distance (Far Sight)</option>
+                <option value="Both">Both (Near & Distance)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pLensPower">Mirror / Lens Power (+ or -) *</label>
+              <select id="pLensPower" required>
+                <option value="-4.00">-4.00 (Minus 4)</option>
+                <option value="-3.50">-3.50 (Minus 3.5)</option>
+                <option value="-3.00">-3.00 (Minus 3)</option>
+                <option value="-2.00">-2.00 (Minus 2)</option>
+                <option value="-1.00">-1.00 (Minus 1)</option>
+                <option value="+1.00">+1.00 (Plus 1)</option>
+                <option value="+2.00">+2.00 (Plus 2)</option>
+                <option value="+3.00">+3.00 (Plus 3)</option>
+                <option value="+3.50">+3.50 (Plus 3.5)</option>
+                <option value="+4.00">+4.00 (Plus 4)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pPrice">Glasses & Exam Price ($) *</label>
+              <input type="number" id="pPrice" step="0.01" min="0" placeholder="e.g. 35.00" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">💾 Save Patient Registration</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📋 Saved Patient Records</h2>
+          <span id="patientCount" class="badge badge-gold">0 Saved</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Phone</th>
+                <th>Date</th>
+                <th>Vision</th>
+                <th>Lens Power</th>
+                <th>Price ($)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="patientTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section id="page2" class="page-section">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>Today's Registration Fees</span>
+          <h3 id="statRegTotal">$0.00</h3>
+        </div>
+        <div class="stat-box green">
+          <span>Glasses Sold Revenue</span>
+          <h3 id="statSoldTotal">$0.00</h3>
+        </div>
+        <div class="stat-box amber">
+          <span>Glasses Bought (Stock)</span>
+          <h3 id="statBoughtTotal">$0.00</h3>
+        </div>
+        <div class="stat-box espresso">
+          <span>Net Center Balance Today</span>
+          <h3 id="statNetTotal">$0.00</h3>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>💼 Record Glasses Sold or Bought</h2>
+          <span class="badge badge-gold">Center Management</span>
+        </div>
+
+        <form id="stockForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tType">Transaction Type *</label>
+              <select id="tType" required>
+                <option value="Sold">Glasses Sold (+ Income)</option>
+                <option value="Bought">Glasses Bought (- Stock Expense)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tItem">Item / Frame Description *</label>
+              <input type="text" id="tItem" placeholder="e.g. Anti-Blue Light Frame x2" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tQty">Quantity *</label>
+              <input type="number" id="tQty" min="1" value="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tAmount">Total Amount ($) *</label>
+              <input type="number" id="tAmount" step="0.01" min="0" placeholder="e.g. 50.00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tDate">Date *</label>
+              <input type="date" id="tDate" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-success">💾 Save to Management System</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📊 Saved Glasses Stock & Sales Log</h2>
+          <span id="txCount" class="badge badge-coffee">0 Records</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Item Description</th>
+                <th>Qty</th>
+                <th>Amount ($)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section id="page3" class="page-section">
+      <div class="card">
+        <div class="card-header">
+          <h2>👤 Optical Center Owner Profile</h2>
+          <span class="badge badge-gold">Owner Information</span>
+        </div>
+
+        <div class="owner-layout">
+          <div class="owner-preview">
+            <div class="owner-avatar" id="ownerAvatarBox">TM</div>
+            <h3 id="displayOwnerName">Thalib Mohamed Thalib</h3>
+            <p id="displayOwnerPhone" class="owner-phone">252616675255 / 252621084909</p>
+            <p id="displayOwnerDesc" class="owner-desc">
+              Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.
+            </p>
+          </div>
+
+          <form id="ownerForm">
+            <div class="form-group">
+              <label for="ownerImageInput">Upload Owner Photo</label>
+              <input type="file" id="ownerImageInput" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label for="ownerNameInput">Owner Full Name</label>
+              <input type="text" id="ownerNameInput" value="Thalib Mohamed Thalib" required />
+            </div>
+
+            <div class="form-group">
+              <label for="ownerPhoneInput">Contact Numbers</label>
+              <input type="text" id="ownerPhoneInput" value="252616675255 / 252621084909" required />
+            </div>
+
+            <div class="form-group">
+              <label for="ownerDescInput">Owner Description & Biography</label>
+              <textarea id="ownerDescInput" rows="4">Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.</textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">💾 Save Owner Details</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM MOVING AD BANNER -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-badge">Contact Us</span>
+      Thalib Mohamed Thalib &nbsp;&bull;&nbsp; Phone: 252616675255 &nbsp;|&nbsp; 252621084909 &nbsp;&bull;&nbsp; Quality Optical Lenses (+ / -) & Fast Service!
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const todayStr = new Date().toISOString().split('T')[0];
+      document.getElementById('pDate').value = todayStr;
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
