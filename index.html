@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Thalib Optical Center — Clinic & Management System</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -29,14 +29,29 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
+
     body {
       background-color: var(--latte);
       background-image: radial-gradient(#e5d8c8 1px, transparent 1px);
       background-size: 20px 20px;
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     /* --- MOVING AD BANNER (TOP & BOTTOM) --- */
@@ -50,6 +65,8 @@
       font-size: 0.9rem;
       letter-spacing: 0.3px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      width: 100%;
+      flex-shrink: 0;
     }
 
     .marquee-track {
@@ -81,6 +98,7 @@
       padding: 16px 20px;
       border-bottom: 3px solid var(--gold);
       box-shadow: 0 4px 14px rgba(44, 26, 18, 0.2);
+      width: 100%;
     }
 
     .header-inner {
@@ -97,6 +115,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .brand-emblem {
@@ -115,16 +135,22 @@
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .brand-text h1 {
       font-size: 1.2rem;
       color: #f6d365;
       letter-spacing: 0.6px;
+      overflow-wrap: anywhere;
     }
 
     .brand-text p {
       font-size: 0.8rem;
       color: #e6d5c3;
       margin-top: 3px;
+      overflow-wrap: anywhere;
     }
 
     .gold-pill {
@@ -135,6 +161,7 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
+      display: inline-block;
     }
 
     /* --- PURE CSS RADIO TABS --- */
@@ -146,6 +173,7 @@
       background: #fffcf8;
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
+      width: 100%;
     }
 
     .nav-inner {
@@ -167,6 +195,7 @@
       cursor: pointer;
       user-select: none;
       transition: all 0.2s ease;
+      text-align: center;
     }
 
     .nav-label:hover {
@@ -209,6 +238,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--coffee);
       margin-bottom: 22px;
+      width: 100%;
     }
 
     .card-header {
@@ -239,6 +269,7 @@
       flex-direction: column;
       gap: 6px;
       margin-bottom: 10px;
+      min-width: 0;
     }
 
     .form-group label {
@@ -250,6 +281,8 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
+      width: 100%;
+      max-width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -301,23 +334,28 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     /* --- TABLES & BADGES --- */
     .table-wrapper {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
+      min-width: 540px;
     }
 
     th, td {
       text-align: left;
       padding: 11px 12px;
       border-bottom: 1px solid var(--cream);
+      white-space: nowrap;
     }
 
     th {
@@ -332,6 +370,7 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 600;
+      display: inline-block;
     }
 
     .badge-coffee { background: #efe6dc; color: var(--espresso); border: 1px solid var(--border); }
@@ -353,6 +392,7 @@
       padding: 16px;
       border-left: 5px solid var(--coffee);
       box-shadow: 0 3px 10px rgba(44, 26, 18, 0.05);
+      min-width: 0;
     }
 
     .stat-box.green { border-left-color: var(--accent); }
@@ -363,12 +403,14 @@
       font-size: 0.8rem;
       color: var(--muted);
       font-weight: 600;
+      display: block;
     }
 
     .stat-box h3 {
       font-size: 1.45rem;
       margin-top: 4px;
       color: var(--espresso);
+      overflow-wrap: anywhere;
     }
 
     /* --- OWNER PROFILE (PAGE 3) --- */
@@ -378,18 +420,13 @@
       gap: 20px;
     }
 
-    @media (max-width: 720px) {
-      .owner-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .owner-preview {
       text-align: center;
       background: linear-gradient(180deg, #fcf8f3, #f3e8dc);
       padding: 22px;
       border-radius: 14px;
       border: 1px solid var(--border);
+      min-width: 0;
     }
 
     .owner-avatar {
@@ -418,6 +455,7 @@
     .owner-preview h3 {
       color: var(--espresso);
       margin-bottom: 6px;
+      overflow-wrap: anywhere;
     }
 
     .owner-phone {
@@ -425,12 +463,114 @@
       font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 10px;
+      overflow-wrap: anywhere;
     }
 
     .owner-desc {
       color: var(--muted);
       font-size: 0.86rem;
       line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    /* --- MOBILE SCREEN FIXES --- */
+    @media (max-width: 720px) {
+      .owner-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-header {
+        padding: 12px 14px;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand-emblem {
+        width: 44px;
+        height: 44px;
+        font-size: 1rem;
+      }
+
+      .brand-text h1 {
+        font-size: 1.05rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .nav-bar {
+        padding: 10px 12px;
+      }
+
+      .nav-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .nav-label {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 0.86rem;
+      }
+
+      main {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 15px 14px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+
+      .card-header h2 {
+        font-size: 1.02rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .stat-box {
+        padding: 12px;
+      }
+
+      .stat-box h3 {
+        font-size: 1.2rem;
+      }
+
+      .btn-primary,
+      .btn-success {
+        width: 100%;
+        text-align: center;
+      }
+
+      .marquee-bar {
+        font-size: 0.8rem;
+        padding: 8px 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -633,71 +773,4 @@
                 <th>Type</th>
                 <th>Item Description</th>
                 <th>Qty</th>
-                <th>Amount ($)</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="txTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 3 ==================== -->
-    <section id="page3" class="page-section">
-      <div class="card">
-        <div class="card-header">
-          <h2>👤 Optical Center Owner Profile</h2>
-          <span class="badge badge-gold">Owner Information</span>
-        </div>
-
-        <div class="owner-layout">
-          <div class="owner-preview">
-            <div class="owner-avatar" id="ownerAvatarBox">TM</div>
-            <h3 id="displayOwnerName">Thalib Mohamed Thalib</h3>
-            <p id="displayOwnerPhone" class="owner-phone">252616675255 / 252621084909</p>
-            <p id="displayOwnerDesc" class="owner-desc">
-              Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.
-            </p>
-          </div>
-
-          <form id="ownerForm">
-            <div class="form-group">
-              <label for="ownerImageInput">Upload Owner Photo</label>
-              <input type="file" id="ownerImageInput" accept="image/*" />
-            </div>
-
-            <div class="form-group">
-              <label for="ownerNameInput">Owner Full Name</label>
-              <input type="text" id="ownerNameInput" value="Thalib Mohamed Thalib" required />
-            </div>
-
-            <div class="form-group">
-              <label for="ownerPhoneInput">Contact Numbers</label>
-              <input type="text" id="ownerPhoneInput" value="252616675255 / 252621084909" required />
-            </div>
-
-            <div class="form-group">
-              <label for="ownerDescInput">Owner Description & Biography</label>
-              <textarea id="ownerDescInput" rows="4">Founder & Chief Optician at Thalib Optical Center. Dedicated to providing accurate vision testing and quality prescription eyewear.</textarea>
-            </div>
-
-            <button type="submit" class="btn-primary">💾 Save Owner Details</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- BOTTOM MOVING AD BANNER -->
-  <div class="marquee-bar">
-    <div class="marquee-track">
-      <span class="marquee-badge">Contact Us</span>
-      Thalib Mohamed Thalib &nbsp;&bull;&nbsp; Phone: 252616675255 &nbsp;|&nbsp; 252621084909 &nbsp;&bull;&nbsp; Quality Optical Lenses (+ / -) & Fast Service!
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const todayStr = new Date().toISOString().split('T')[0];
-      document
+                <th>Amount ($)<
